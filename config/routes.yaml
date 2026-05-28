@@ -1,0 +1,4 @@
+makepay_sylius_webhook:
+  path: /payment/makepay/webhook
+  methods: [POST]
+  controller: MakePay\SyliusMakePayPlugin\Controller\WebhookController

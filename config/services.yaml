@@ -1,0 +1,18 @@
+services:
+  MakePay\SyliusMakePayPlugin\:
+    resource: '../src/*'
+    exclude: '../src/{DependencyInjection,MakePaySyliusMakePayPlugin.php}'
+    autowire: true
+    autoconfigure: true
+
+  makepay.sylius.gateway_factory:
+    class: Payum\Core\Bridge\Symfony\Builder\GatewayFactoryBuilder
+    arguments:
+      - MakePay\SyliusMakePayPlugin\Payum\MakePayGatewayFactory
+    tags:
+      - { name: payum.gateway_factory_builder, factory: makepay }
+
+  makepay.sylius.gateway_configuration_type:
+    class: MakePay\SyliusMakePayPlugin\Form\Type\MakePayGatewayConfigurationType
+    tags:
+      - { name: sylius.gateway_configuration_type, type: makepay, label: 'MakePay' }
